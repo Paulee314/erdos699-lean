@@ -31,6 +31,21 @@ rules out counterexamples with j ≤ 10^6 for every n, and with a further enumer
 formalization. The bound itself follows in a few lines
 from the Erdős–Szekeres inequality and may well be folklore.
 
+## Further results (December 2026)
+
+These files are not part of the Palomar comparison above, which still concerns only `of_sq_lt`.
+`Challenge.lean`, `Solution.lean` and `comparator.json` are unchanged.
+
+| Lean name | Statement |
+|---|---|
+| `Erdos699.exclusion` (`Erdos699/Exclusion.lean`) | Exponent cap v_p(C(n, i)) ≤ max_{k<i} v_p(n − k), hence g ≤ G(n, i) = ∏_{p<i} p^{a_p}; a candidate n is ruled out for every j ≤ J if C(n, i) > G(n, i) · C(J, i) or some n − k (k < i) has a prime factor above J. |
+| `Erdos699I3.i3_bound` (`Erdos699/I3.lean`) | For i = 3: if 3 < j, 2j ≤ n and every prime dividing gcd(C(n, 3), C(n, j)) is 2, then (n − 2)(n − 1)² < 18 j² (j − 1)², so n < 2 + 2.621 j^(4/3). |
+| `Erdos699.reduction`, `Erdos699.of_le_J` (`Erdos699/I4.lean`) | For i ≥ 4 and J^7 ≤ N^5: a counterexample with j ≤ J and n > N has n ≤ J² and meets explicit prime-power residue conditions; none exists when 7 π(i − 1) ≤ 2i, which holds for every i ≥ 63. `of_le_J` states #699 for all i ≥ 4 and j ≤ J with exactly two computational inputs as hypotheses: a search of all n ≤ N, and a check of the finitely many candidates for the i < 63 that need one. |
+
+The computations themselves (in [Paulee314/erdos699](https://github.com/Paulee314/erdos699)) are
+not formalized. Every theorem here uses only `propext`, `Classical.choice` and `Quot.sound`
+(`AxiomAudit.lean`).
+
 ## Files
 
 | Path | Content |
@@ -38,6 +53,7 @@ from the Erdős–Szekeres inequality and may well be folklore.
 | `Challenge.lean` | The statement, with `sorry`. This is the file to audit. |
 | `Solution.lean` | The same declaration, proved. It does not import `Challenge.lean`. |
 | `Erdos699/Basic.lean` | The proof: the Erdős–Szekeres divisibility, C(j, i) n^i ≤ C(n, i) j^i, the Kummer bound, the count of primes below i, and `le_sq_of_counterexample` (n ≤ j²). |
+| `Erdos699/Exclusion.lean`, `Erdos699/I3.lean`, `Erdos699/I4.lean` | The further results above (December 2026). |
 | `AxiomAudit.lean` | `#print axioms` for the main results. Each uses only `propext`, `Classical.choice` and `Quot.sound`. |
 | `comparator.json` | The theorem Comparator compares between `Challenge` and `Solution`. |
 | `formalization.yaml` | Provenance, sources, automation and review record. |
