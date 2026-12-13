@@ -16,23 +16,24 @@ limitations under the License.
 
 Adaptation notice: the statement below is `Erdos699.erdos_699` from
 google-deepmind/formal-conjectures, `FormalConjectures/ErdosProblems/699.lean`
-(commit `f153efa8fdc078131e214547781d631e2d257daf`), with the extra hypothesis `j ^ 2 < n`.
+(commit `f153efa8fdc078131e214547781d631e2d257daf`), specialised to i = 3, with a conclusion
+bounding n in terms of j.
 -/
 module
 
 public import Mathlib
 
 /-!
-# Erdős Problem 699 when `j² < n`
+# Erdős Problem 699, the case i = 3: n < 2 + 2.621 j^(4/3)
 
 Erdős Problem 699 (<https://www.erdosproblems.com/699>; Erdős and Szekeres, *Some number
 theoretic problems on binomial coefficients*, Austral. Math. Soc. Gaz. 5 (1978), 97–99) asks
 whether for every `1 ≤ i < j ≤ n / 2` there is a prime `p ≥ i` dividing
 `gcd(C(n, i), C(n, j))`. The problem is open.
 
-`erdos_699.variants.of_sq_lt` states that the answer is yes whenever `j² < n`; equivalently,
-every counterexample `(n, i, j)` has `n ≤ j²`. The statement is the formal-conjectures statement
-of the problem with the single extra hypothesis `j ^ 2 < n`.
+`erdos_699.variants.three_bound` bounds every counterexample with `i = 3`:
+`(n - 2) (n - 1)^2 < 18 j^2 (j - 1)^2`. The general bound `n ≤ j²` (`of_sq_lt`) gives
+exponent 2; this gives exponent 4/3 for `i = 3`.
 -/
 
 @[expose] public section
@@ -40,16 +41,16 @@ of the problem with the single extra hypothesis `j ^ 2 < n`.
 namespace Erdos699
 
 /--
-Erdős Problem 699 holds when $j^2 < n$: for $1 \le i < j \le n / 2$ with $j^2 < n$ there is a
-prime $p \ge i$ with $p \mid \gcd\big(\binom{n}{i}, \binom{n}{j}\big)$.
+For $i = 3$: if $3 < j \le n / 2$ and no prime $p \ge 3$ divides
+$\gcd\big(\binom{n}{3}, \binom{n}{j}\big)$, then $(n - 2)(n - 1)^2 < 18 j^2 (j - 1)^2$.
+So every $i = 3$ counterexample to Erdős Problem 699 has $n < 2 + 18^{1/3} j^{4/3}$.
 -/
-theorem erdos_699.variants.of_sq_lt :
-    ∀ n i j : ℕ,
-      1 ≤ i →
-      i < j →
+theorem erdos_699.variants.three_bound :
+    ∀ n j : ℕ,
+      3 < j →
       j ≤ n / 2 →
-      j ^ 2 < n →
-      ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) := by
+      (¬ ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 3) (Nat.choose n j)) →
+      (n - 2) * (n - 1) ^ 2 < 18 * j ^ 2 * (j - 1) ^ 2 := by
   sorry
 
 end Erdos699

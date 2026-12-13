@@ -16,17 +16,18 @@ limitations under the License.
 
 Adaptation notice: the statement below is `Erdos699.erdos_699` from
 google-deepmind/formal-conjectures, `FormalConjectures/ErdosProblems/699.lean`
-(commit `f153efa8fdc078131e214547781d631e2d257daf`), with the extra hypothesis `j ^ 2 < n`.
+(commit `f153efa8fdc078131e214547781d631e2d257daf`), specialised to i = 3, with a conclusion
+bounding n in terms of j.
 -/
 module
 
-public import Erdos699.Basic
+public import Erdos699.I3
 
 /-!
-# Erdős Problem 699 when `j² < n`: proved statement
+# Erdős Problem 699, the case i = 3: proved statement
 
 The declaration below has the same name and type as in `Challenge.lean` (which this module does
-not import). The proof is `Erdos699.of_sq_lt` in `Erdos699/Basic.lean`.
+not import). The proof is `Erdos699I3.i3_bound` in `Erdos699/I3.lean`.
 -/
 
 @[expose] public section
@@ -34,16 +35,19 @@ not import). The proof is `Erdos699.of_sq_lt` in `Erdos699/Basic.lean`.
 namespace Erdos699
 
 /--
-Erdős Problem 699 holds when $j^2 < n$: for $1 \le i < j \le n / 2$ with $j^2 < n$ there is a
-prime $p \ge i$ with $p \mid \gcd\big(\binom{n}{i}, \binom{n}{j}\big)$.
+For $i = 3$: if $3 < j \le n / 2$ and no prime $p \ge 3$ divides
+$\gcd\big(\binom{n}{3}, \binom{n}{j}\big)$, then $(n - 2)(n - 1)^2 < 18 j^2 (j - 1)^2$.
+So every $i = 3$ counterexample to Erdős Problem 699 has $n < 2 + 18^{1/3} j^{4/3}$.
 -/
-theorem erdos_699.variants.of_sq_lt :
-    ∀ n i j : ℕ,
-      1 ≤ i →
-      i < j →
+theorem erdos_699.variants.three_bound :
+    ∀ n j : ℕ,
+      3 < j →
       j ≤ n / 2 →
-      j ^ 2 < n →
-      ∃ p : ℕ, p.Prime ∧ i ≤ p ∧ p ∣ Nat.gcd (Nat.choose n i) (Nat.choose n j) :=
-  Erdos699.of_sq_lt
+      (¬ ∃ p : ℕ, p.Prime ∧ 3 ≤ p ∧ p ∣ Nat.gcd (Nat.choose n 3) (Nat.choose n j)) →
+      (n - 2) * (n - 1) ^ 2 < 18 * j ^ 2 * (j - 1) ^ 2 := by
+  intro n j hj hjn hno
+  refine Erdos699I3.i3_bound hj (by omega) (fun p hp hd => ?_)
+  by_contra h2
+  exact hno ⟨p, hp, by have := hp.two_le; omega, hd⟩
 
 end Erdos699

@@ -11,7 +11,7 @@ public import Erdos699.I4
 /-! Prints the axioms used by the compared theorem and the main supporting results.
 Expected output for each: `propext`, `Classical.choice`, `Quot.sound`. -/
 
-#print axioms Erdos699.erdos_699.variants.of_sq_lt
+#print axioms Erdos699.erdos_699.variants.three_bound
 #print axioms Erdos699.le_sq_of_counterexample
 #print axioms Erdos699.exclusion
 #print axioms Erdos699I3.i3_bound

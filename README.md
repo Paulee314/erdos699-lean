@@ -13,6 +13,11 @@ with the single extra hypothesis `j ^ 2 < n`.
 |---|---|
 | `Erdos699.erdos_699.variants.of_sq_lt` | If 1 ≤ i < j ≤ n/2 and j² < n, some prime p ≥ i divides gcd(C(n, i), C(n, j)). |
 
+**Palomar packages.** The registered n ≤ j² entry compares `of_sq_lt` (commit 814f545). The branch
+`palomar-i3` compares `Erdos699.erdos_699.variants.three_bound` instead: for i = 3, every
+counterexample has (n − 2)(n − 1)² < 18 j² (j − 1)². `Challenge.lean`, `Solution.lean`,
+`comparator.json` and `formalization.yaml` on that branch are set up for it.
+
 ## The argument
 
 Let g = gcd(C(n, i), C(n, j)) and suppose every prime factor of g is below i.
