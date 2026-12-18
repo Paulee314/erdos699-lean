@@ -18,7 +18,9 @@ with the single extra hypothesis `j ^ 2 < n`.
 **Palomar packages.** The registered n ≤ j² entry compares `of_sq_lt` (commit 814f545). The branch
 `palomar-i3` compares `Erdos699.erdos_699.variants.three_bound` instead: for i = 3, every
 counterexample has (n − 2)(n − 1)² < 18 j² (j − 1)². `Challenge.lean`, `Solution.lean`,
-`comparator.json` and `formalization.yaml` on that branch are set up for it.
+`comparator-i3.json` and `formalization.yaml` on that branch are set up for it. The Comparator
+configuration has its own name so that Palomar records it as a separate entry, not as a new
+version of the n ≤ j² entry.
 
 ## The argument
 
@@ -41,7 +43,7 @@ from the Erdős–Szekeres inequality and may well be folklore.
 ## Further results (December 2026)
 
 These files are not part of the Palomar comparison above, which still concerns only `of_sq_lt`.
-`Challenge.lean`, `Solution.lean` and `comparator.json` are unchanged.
+On `main`, `Challenge.lean`, `Solution.lean` and `comparator.json` are unchanged.
 
 | Lean name | Statement |
 |---|---|
@@ -62,7 +64,7 @@ not formalized. Every theorem here uses only `propext`, `Classical.choice` and `
 | `Erdos699/Basic.lean` | The proof: the Erdős–Szekeres divisibility, C(j, i) n^i ≤ C(n, i) j^i, the Kummer bound, the count of primes below i, and `le_sq_of_counterexample` (n ≤ j²). |
 | `Erdos699/Exclusion.lean`, `Erdos699/I3.lean`, `Erdos699/I4.lean` | The further results above (December 2026). |
 | `AxiomAudit.lean` | `#print axioms` for the main results. Each uses only `propext`, `Classical.choice` and `Quot.sound`. |
-| `comparator.json` | The theorem Comparator compares between `Challenge` and `Solution`. |
+| `comparator-i3.json` | The theorem Comparator compares between `Challenge` and `Solution` (the i = 3 bound). |
 | `formalization.yaml` | Provenance, sources, automation and review record. |
 
 ## Building
