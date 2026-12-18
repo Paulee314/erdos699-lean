@@ -8,6 +8,7 @@ authors:
 title: "Erdős Problem 699 in Lean: every counterexample has n ≤ j², and an i = 3 bound"
 version: "1.0.0"
 date-released: "2026-12-18"
+doi: "10.5281/zenodo.25396614"
 license: "Apache-2.0"
 url: "https://github.com/Paulee314/erdos699-lean"
 repository-code: "https://github.com/Paulee314/erdos699-lean"

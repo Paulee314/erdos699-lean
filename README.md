@@ -1,6 +1,6 @@
 # Erdős Problem 699 in Lean: every counterexample has n ≤ j²
 
-[![Lean build and axiom audit](https://github.com/Paulee314/erdos699-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Paulee314/erdos699-lean/actions/workflows/lean.yml)
+[![Lean build and axiom audit](https://github.com/Paulee314/erdos699-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Paulee314/erdos699-lean/actions/workflows/lean.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25396614.svg)](https://doi.org/10.5281/zenodo.25396614)
 
 [Erdős Problem 699](https://www.erdosproblems.com/699) (Erdős and Szekeres, 1978) asks: for every
 1 ≤ i < j ≤ n/2, is there a prime p ≥ i that divides both C(n, i) and C(n, j)? The problem is open.
